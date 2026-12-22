@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>♥ زواج مبارك ♥</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Amiri', serif;
+      background: #0b0a0a;
+      padding: 16px;
+    }
+
+    /* الحاوية الرئيسية - الخلفية */
+    .wedding-card {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      aspect-ratio: 9 / 16;
+      background-image: url('https://i.postimg.cc/Ss2TV11s/857a28c9-dd79-4099-ad85-64a9f99a5bdc.jpg');
+      background-size: cover;
+      background-position: center 20%; /* رفع مركز الخلفية للأعلى قليلاً لإظهار الورود بشكل أفضل */
+      background-repeat: no-repeat;
+      border-radius: 36px;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.7), 0 0 0 2px rgba(255, 215, 150, 0.15) inset;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start; /* محاذاة المحتوى للأعلى */
+      align-items: center;
+      text-align: center;
+      padding: 30px 20px 20px 20px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    /* طبقة شفافة خفيفة جداً - فقط للقراءة مع الحفاظ على الورود */
+    .wedding-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 5, 15, 0.2); /* شفافية منخفضة جداً */
+      backdrop-filter: blur(1px); /* blur خفيف جداً */
+      border-radius: inherit;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* طبقة تدرج علوي خفيف جداً لتسليط الضوء على النص دون تغطية الورود */
+    .wedding-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 55%; /* التدرج فقط في الجزء العلوي */
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 100%);
+      border-radius: inherit;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* كل المحتوى فوق الطبقات */
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 8px;
+    }
+
+    /* عنوان الزواج الرئيسي - أنعم وأجمل */
+    .main-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 14vw, 5.2rem);
+      color: #fff9e6;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.8), 0 0 40px rgba(255, 200, 100, 0.15);
+      letter-spacing: 4px;
+      margin-bottom: 0px;
+      line-height: 1.1;
+      opacity: 0;
+      animation: fadeInDown 2.5s ease-out forwards;
+      animation-delay: 0.3s;
+    }
+
+    /* الاسمين - بتأخير أطول */
+    .sub-title {
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: clamp(1.4rem, 5.5vw, 2.4rem);
+      color: #f7eed7;
+      text-shadow: 0 2px 25px rgba(0,0,0,0.9);
+      background: rgba(20, 10, 5, 0.15);
+      backdrop-filter: blur(3px);
+      padding: 6px 28px;
+      border-radius: 60px;
+      display: inline-block;
+      margin-top: 6px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 215, 150, 0.15);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      opacity: 0;
+      animation: fadeInUp 2s ease forwards;
+      animation-delay: 0.8s;
+      letter-spacing: 2px;
+    }
+
+    /* النص الأساسي - أبطأ وأجمل */
+    .blessing-text {
+      font-family: 'Amiri', serif;
+      font-weight: 400;
+      font-size: clamp(1.2rem, 4vw, 1.8rem);
+      color: #fff8ec;
+      text-shadow: 0 2px 30px rgba(0, 0, 0, 0.9);
+      background: rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(4px);
+      padding: 12px 24px;
+      border-radius: 50px;
+      max-width: 92%;
+      margin: 8px auto;
+      line-height: 1.7;
+      border-right: 2px solid rgba(243, 203, 161, 0.3);
+      border-left: 2px solid rgba(243, 203, 161, 0.3);
+      box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+      opacity: 0;
+      animation: glowPulse 4s infinite alternate, fadeInUp 2.2s ease forwards;
+      animation-delay: 1.2s;
+      letter-spacing: 0.8px;
+    }
+
+    /* النص الثاني - تأخير أطول */
+    .blessing-text.second {
+      font-size: clamp(1rem, 3.2vw, 1.5rem);
+      background: rgba(0, 0, 0, 0.05);
+      backdrop-filter: blur(3px);
+      padding: 10px 20px;
+      margin-top: 4px;
+      border: none;
+      border-top: 1px solid rgba(255, 215, 150, 0.1);
+      border-bottom: 1px solid rgba(255, 215, 150, 0.1);
+      border-radius: 30px;
+      animation-delay: 1.8s;
+      opacity: 0;
+      animation: fadeInUp 2s ease forwards;
+      animation-delay: 1.8s;
+    }
+
+    /* توقيع أو تاريخ - أبطأ */
+    .signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.5rem, 4.5vw, 2.4rem);
+      color: #ffeac2;
+      text-shadow: 0 0 30px rgba(255, 180, 80, 0.2);
+      margin-top: 20px;
+      background: rgba(0,0,0,0.05);
+      backdrop-filter: blur(3px);
+      padding: 4px 35px;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 215, 150, 0.1);
+      opacity: 0;
+      animation: fadeInUp 2.2s ease forwards;
+      animation-delay: 2.4s;
+      letter-spacing: 3px;
+    }
+
+    /* قلب متحرك أنعم */
+    .heart-icon {
+      display: inline-block;
+      font-size: 1.6rem;
+      animation: heartBeat 2s infinite ease-in-out;
+      color: #ffb3b3;
+      text-shadow: 0 0 30px #ff6b6b;
+      margin: 0 5px;
+    }
+
+    /* خطوط زخرفية أنيقة */
+    .deco-line {
+      width: 50%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(243, 203, 161, 0.4), rgba(247, 229, 194, 0.6), rgba(243, 203, 161, 0.4), transparent);
+      margin: 6px auto;
+      opacity: 0.6;
+      border-radius: 10px;
+    }
+    .deco-line.light {
+      width: 30%;
+      opacity: 0.3;
+    }
+
+    /* Animations - أبطأ وأنعم */
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-50px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(40px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes glowPulse {
+      0% { text-shadow: 0 2px 30px rgba(0,0,0,0.9); box-shadow: 0 10px 35px rgba(0,0,0,0.1); }
+      100% { text-shadow: 0 0 40px rgba(255, 200, 100, 0.15), 0 2px 30px rgba(0,0,0,0.9); box-shadow: 0 10px 45px rgba(255, 200, 100, 0.08); }
+    }
+
+    @keyframes heartBeat {
+      0% { transform: scale(1); }
+      15% { transform: scale(1.25); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.15); }
+      60% { transform: scale(1); }
+      100% { transform: scale(1); }
+    }
+
+    /* تحسين للشاشات الصغيرة */
+    @media (max-width: 480px) {
+      .wedding-card {
+        border-radius: 28px;
+        padding: 22px 14px 14px 14px;
+        background-position: center 15%;
+      }
+      .blessing-text {
+        padding: 10px 16px;
+      }
+    }
+
+    /* منع التحديد */
+    .content * {
+      user-select: none;
+    }
+
+    /* عنصر جمالي سفلي */
+    .click-effect {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      font-size: 0.75rem;
+      color: rgba(255,255,240,0.15);
+      background: rgba(0,0,0,0.05);
+      padding: 3px 16px;
+      border-radius: 40px;
+      backdrop-filter: blur(3px);
+      border: 1px solid rgba(255,255,240,0.03);
+      letter-spacing: 2px;
+      pointer-events: none;
+      opacity: 0;
+      animation: fadeInUp 2s ease forwards;
+      animation-delay: 3s;
+    }
+
+    /* hover لطيف */
+    .wedding-card:hover {
+      transform: scale(1.008);
+      box-shadow: 0 40px 70px rgba(0,0,0,0.8), 0 0 0 3px rgba(255, 215, 150, 0.15) inset;
+    }
+  </style>
+</head>
+<body>
+  <div class="wedding-card" id="weddingCard">
+    <div class="content">
+      <!-- العنوان الرئيسي -->
+      <h1 class="main-title">زواج مبارك</h1>
+      
+      <!-- خط زخرفي -->
+      <div class="deco-line"></div>
+      
+      <!-- الاسمين -->
+      <div class="sub-title">♥ أحمد &amp; نورا ♥</div>
+      
+      <!-- النص الجميل الرئيسي -->
+      <p class="blessing-text">
+        <span class="heart-icon">♥</span> 
+        بارك الله لكما وبارك عليكما وجمع بينكما في خير 
+        <span class="heart-icon">♥</span>
+      </p>
+      
+      <!-- النص الثاني الرقيق -->
+      <p class="blessing-text second">
+        ♡ رحلة حب تبدأ .. وتبقى للأبد ♡
+      </p>
+      
+      <!-- خط زخرفي -->
+      <div class="deco-line light"></div>
+      
+      <!-- توقيع -->
+      <div class="signature">
+        ♥ 2026 ♥
+      </div>
+    </div>
+    
+    <!-- عنصر سفلي جمالي -->
+    <div class="click-effect">✨ دوام الود ✨</div>
+  </div>
+
+  <script>
+    (function() {
+      const card = document.getElementById('weddingCard');
+      
+      // تأثير نقر لطيف
+      card.addEventListener('click', function(e) {
+        card.style.transition = 'box-shadow 0.2s ease, transform 0.2s ease';
+        card.style.boxShadow = '0 0 50px rgba(255, 215, 150, 0.4), 0 30px 50px rgba(0,0,0,0.8)';
+        card.style.transform = 'scale(0.97)';
+        
+        setTimeout(() => {
+          card.style.boxShadow = '0 30px 50px rgba(0,0,0,0.7), 0 0 0 2px rgba(255, 215, 150, 0.15) inset';
+          card.style.transform = 'scale(1)';
+        }, 250);
+      });
+
+      // في حال فشل تحميل الصورة - خلفية بديلة أنيقة
+      const img = new Image();
+      img.src = 'https://i.postimg.cc/Ss2TV11s/857a28c9-dd79-4099-ad85-64a9f99a5bdc.jpg';
+      img.onerror = function() {
+        card.style.background = 'linear-gradient(160deg, #2a1f2e, #1f1824, #15101a)';
+        card.style.backgroundSize = 'cover';
+        // تعديل النصوص لتتناسب
+        document.querySelectorAll('.blessing-text, .sub-title, .main-title, .signature').forEach(el => {
+          el.style.textShadow = '0 4px 40px rgba(0,0,0,0.95)';
+        });
+      };
+
+      // ظهور البطاقة ببطء عند التحميل
+      card.style.opacity = '0';
+      card.style.transform = 'scale(0.97)';
+      card.style.transition = 'opacity 1.8s ease, transform 1.8s ease';
+      
+      window.addEventListener('load', function() {
+        setTimeout(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'scale(1)';
+        }, 150);
+      });
+
+    })();
+  </script>
+</body>
+</html>
